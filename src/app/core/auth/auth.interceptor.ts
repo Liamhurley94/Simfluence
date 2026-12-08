@@ -3,27 +3,20 @@ import { inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { SupabaseService } from '../supabase/supabase.service';
 
-/**
- * Attaches Supabase auth headers to requests hitting the Supabase origin only.
- * External URLs pass through untouched.
- *
- * Falls back to the project anon key when no user token is present — matches
- * the hybrid behavior of the edge functions (they accept either).
- */
+/** API keys identify the app; only a signed-in user's JWT is a bearer token. */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  if (!req.url.startsWith(environment.supabaseUrl)) {
+  let origin: string;
+  try {
+    origin = new URL(req.url).origin;
+  } catch {
     return next(req);
   }
+  if (origin !== new URL(environment.supabaseUrl).origin) return next(req);
 
-  const supabase = inject(SupabaseService);
-  const token = supabase.accessToken ?? environment.supabaseAnonKey;
-
-  return next(
-    req.clone({
-      setHeaders: {
-        apikey: environment.supabaseAnonKey,
-        Authorization: `Bearer ${token}`,
-      },
-    }),
-  );
+  const token = inject(SupabaseService).accessToken;
+  let headers = req.headers.set('apikey', environment.supabaseAnonKey);
+  headers = token
+    ? headers.set('Authorization', `Bearer ${token}`)
+    : headers.delete('Authorization');
+  return next(req.clone({ headers }));
 };

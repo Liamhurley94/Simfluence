@@ -117,7 +117,7 @@ All three data files regenerate. The service layer imports them directly — no 
 | `POST /functions/v1/enterprise-invite-user`   | Account (owner) → Invite                          | `EnterpriseService.inviteUser()`       |
 | `POST /functions/v1/accept-enterprise-invite` | Signup completion with `?invite_token=`           | `EnterpriseService.acceptInvite()`     |
 
-The `authInterceptor` attaches a `Bearer <jwt>` + `apikey` header to every request hitting the Supabase origin; falls back to the anon key when no user session exists (matching the edge functions' own auth behavior).
+The `authInterceptor` attaches `apikey` only to requests matching the exact Supabase origin. A signed-in session also supplies `Authorization: Bearer <user-jwt>`; signed-out requests carry no bearer. The staging environments already use a publishable API key. The coordinated backend migration and legacy-key retirement are described in `../simfluence-backend/docs/platform/technical-documentation/API_KEY_MIGRATION.md` (prepared 2026-12-08, staging deployment pending).
 
 ---
 
