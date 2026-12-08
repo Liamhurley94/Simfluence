@@ -49,7 +49,7 @@ export class EnterpriseService {
     try {
       const { data, error } = await this.supabase.client
         .from('enterprise_invites')
-        .select('*')
+        .select('id, enterprise_id, email, status, invited_at, expires_at, accepted_at')
         .eq('enterprise_id', enterpriseId)
         .order('invited_at', { ascending: false });
       if (error) throw error;

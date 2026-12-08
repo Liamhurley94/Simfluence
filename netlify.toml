@@ -28,6 +28,12 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # Inline styles are needed by Angular templates and the printable brief.
+    # Scripts stay same-origin only; critical CSS inlining is disabled in angular.json
+    # so the build emits no inline onload handler that would need unsafe-inline.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://awmzyrblplsibsxdjafl.supabase.co wss://awmzyrblplsibsxdjafl.supabase.co https://iysjxslzlbojoivxjrce.supabase.co wss://iysjxslzlbojoivxjrce.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 
 [[headers]]
   for = "/*.js"

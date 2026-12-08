@@ -121,6 +121,20 @@ The `authInterceptor` attaches `apikey` only to requests matching the exact Supa
 
 ---
 
+## Sharing security (prepared 2026-12-08)
+
+The `feature/pre-sharing-security` branch updates Angular 21 security patches,
+adds Netlify Content Security Policy / HSTS / Permissions Policy headers, disables
+critical CSS inlining so scripts can remain same-origin-only, and reads explicit
+invite metadata columns rather than exposing invitation tokens. It depends on the
+matching backend grants and the API-key migration. Review/deployment instructions
+and remaining signup/session/privacy decisions are in the backend handbook's
+`docs/platform/technical-documentation/SHARING_READINESS.md`.
+
+Production dependency audit is clean as tested; the full audit still reports
+11 Angular CLI tooling findings (1 high, 10 moderate). Do not use forced transitive
+major overrides as a substitute for a tested CLI/framework upgrade.
+
 ## Branching & deploy
 
 - **`develop` is an orphan branch** — no shared history with the legacy `main` (the old HTML monolith). Work happens here.
