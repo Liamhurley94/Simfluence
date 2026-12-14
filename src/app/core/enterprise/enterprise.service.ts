@@ -3,6 +3,7 @@ import { EdgeClient } from '../api/edge.client';
 import { SupabaseService } from '../supabase/supabase.service';
 import {
   ApplyEnterpriseDto,
+  InvitationEmailHistory,
   Enterprise,
   EnterpriseInvite,
   EnterpriseWithStats,
@@ -24,8 +25,21 @@ export class EnterpriseService {
     return this.edge.post('enterprise-invite-user', { email });
   }
 
-  async acceptInvite(token: string): Promise<{ success: boolean; enterprise_id: string; tier: string }> {
+  async acceptInvite(
+    token: string,
+  ): Promise<{ success: boolean; enterprise_id: string; tier: string }> {
     return this.edge.post('accept-enterprise-invite', { token });
+  }
+
+  async adminInviteEnterprise(
+    body: { name: string; email: string } | { invite_id: string },
+  ): Promise<{ success: boolean; enterprise_id: string; email: string }> {
+    return this.edge.post('admin-invite-enterprise', body);
+  }
+  async adminEmailHistory(): Promise<InvitationEmailHistory[]> {
+    const { data, error } = await this.supabase.client.rpc('admin_invitation_email_history');
+    if (error) throw error;
+    return data ?? [];
   }
 
   async adminListEnterprises(): Promise<{ enterprises: EnterpriseWithStats[] }> {
@@ -36,7 +50,10 @@ export class EnterpriseService {
     return this.edge.post('admin-approve-enterprise', { enterprise_id: enterpriseId });
   }
 
-  async adminReject(enterpriseId: string, reason?: string): Promise<{ success: boolean; enterprise: Enterprise }> {
+  async adminReject(
+    enterpriseId: string,
+    reason?: string,
+  ): Promise<{ success: boolean; enterprise: Enterprise }> {
     return this.edge.post('admin-reject-enterprise', { enterprise_id: enterpriseId, reason });
   }
 

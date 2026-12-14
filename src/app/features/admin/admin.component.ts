@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { EnterpriseService } from '../../core/enterprise/enterprise.service';
 import { EnterpriseWithStats } from '../../core/enterprise/enterprise.types';
+import { AdminInvitationsComponent } from './admin-invitations.component';
 import { AdminCreatorsComponent } from './admin-creators.component';
 import { AdminUsageComponent } from './admin-usage.component';
 import { AdminDiscoveryComponent } from './admin-discovery.component';
@@ -11,7 +12,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
   selector: 'app-admin',
   standalone: true,
   host: { class: 'flex-1 min-h-0 flex flex-col' },
-  imports: [RouterLink, RouterOutlet, DatePipe, AdminCreatorsComponent, AdminUsageComponent, AdminDiscoveryComponent],
+  imports: [AdminInvitationsComponent, RouterLink, RouterOutlet, DatePipe, AdminCreatorsComponent, AdminUsageComponent, AdminDiscoveryComponent],
   template: `
     <section class="pt-8 sf-appear flex-1 min-h-0 flex flex-col">
       <header class="mb-6">
@@ -76,6 +77,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
 
       @switch (tab()) {
       @case ('enterprises') {
+      <app-admin-invitations (changed)="load()" />
 
       @if (loading()) {
         <p class="text-sm" style="color: var(--color-text-muted);">Loading enterprises…</p>
@@ -106,7 +108,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
                 >
                   <td class="px-3 py-2 font-medium">{{ e.name }}</td>
                   <td class="px-3 py-2">{{ e.contact_email }}</td>
-                  <td class="px-3 py-2">{{ e.owner_email ?? '—' }}</td>
+                  <td class="px-3 py-2">{{ e.owner_email ?? (e.status === 'active' ? 'Awaiting owner acceptance' : '—') }}</td>
                   <td class="px-3 py-2">
                     <span
                       class="sf-chip"

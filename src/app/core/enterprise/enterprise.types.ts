@@ -43,3 +43,18 @@ export interface ApplyEnterpriseDto {
   address: string | null;
   contact_email: string;
 }
+
+export interface InvitationEmailHistory {
+  id: string;
+  invite_id: string;
+  enterprise_id: string;
+  enterprise_name: string;
+  email: string;
+  invitation_role: 'owner' | 'member';
+  invitation_status: InviteStatus;
+  accepted_at: string | null;
+  created_at: string;
+  delivery_status: string;
+  delivery_updated_at: string | null;
+  error_message: string | null;
+}

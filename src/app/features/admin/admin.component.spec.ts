@@ -15,7 +15,7 @@ describe('AdminComponent tabs', () => {
       imports: [AdminComponent],
       providers: [
         provideRouter([]),
-        { provide: EnterpriseService, useValue: { adminListEnterprises: vi.fn().mockResolvedValue({ enterprises: [] }) } },
+        { provide: EnterpriseService, useValue: { adminEmailHistory: vi.fn().mockResolvedValue([]), adminListEnterprises: vi.fn().mockResolvedValue({ enterprises: [] }) } },
         { provide: AdminCreatorService, useValue: { listCreators: vi.fn().mockResolvedValue({ added: [], offline: [] }), addCreators: vi.fn() } },
         { provide: CreatorsService, useValue: { submodesByGenre: () => ({ Gaming: [] }), languages: () => [] } },
         { provide: AdminUsageService, useValue: { usage: vi.fn().mockResolvedValue([]), youtubeQuotaStatus: vi.fn().mockResolvedValue(null) } },
