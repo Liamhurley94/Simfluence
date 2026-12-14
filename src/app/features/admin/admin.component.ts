@@ -23,7 +23,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
       <router-outlet />
 
       <div class="rounded-xl overflow-hidden flex-1 min-h-0 flex flex-col" style="border: 1px solid var(--color-border);">
-        <div class="flex" role="tablist" style="border-bottom: 1px solid var(--color-border);">
+        <div class="flex shrink-0" role="tablist" style="border-bottom: 1px solid var(--color-border);">
           <button
             type="button"
             role="tab"
@@ -77,7 +77,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
 
       @switch (tab()) {
       @case ('enterprises') {
-      <app-admin-invitations (changed)="load()" />
+      <app-admin-invitations class="shrink-0" (changed)="load()" />
 
       @if (loading()) {
         <p class="text-sm" style="color: var(--color-text-muted);">Loading enterprises…</p>
@@ -86,7 +86,7 @@ import { AdminDiscoveryComponent } from './admin-discovery.component';
       } @else if (enterprises().length === 0) {
         <p class="text-sm" style="color: var(--color-text-muted);">No enterprises yet.</p>
       } @else {
-        <div class="sf-card overflow-hidden">
+        <div class="sf-card shrink-0 overflow-x-auto">
           <table class="w-full text-sm" data-testid="admin-enterprises-table">
             <thead>
               <tr style="color: var(--color-text-muted); background: var(--color-bg-3);">
