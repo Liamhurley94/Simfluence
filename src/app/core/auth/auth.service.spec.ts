@@ -85,7 +85,7 @@ describe('AuthService', () => {
     it('calls resetPasswordForEmail', async () => {
       const { service, auth } = setupService();
       await service.recover('a@b.com');
-      expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('a@b.com');
+      expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('a@b.com', {redirectTo: `${window.location.origin}/auth/complete`});
     });
   });
 

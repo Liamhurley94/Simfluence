@@ -46,15 +46,13 @@ describe('AuthShellComponent', () => {
     expect(signinTab).toBeTruthy();
   });
 
-  it('switches to signup when the signup tab is clicked', () => {
+  it('does not expose public signup even when the old signup query parameter is supplied', () => {
     const fixture = TestBed.createComponent(AuthShellComponent);
+    fixture.componentRef.setInput('start', 'signup');
     fixture.detectChanges();
-    const signupTab: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '[data-testid="tab-signup"]',
-    );
-    signupTab.click();
-    fixture.detectChanges();
-    expect(fixture.componentInstance.tab()).toBe('signup');
+    expect(fixture.nativeElement.querySelector('[data-testid="tab-signup"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-testid="invite-only-notice"]')).toBeTruthy();
+    expect(fixture.componentInstance.tab()).toBe('signin');
   });
 
   it('redirects to /app/dashboard when user is already authenticated', () => {

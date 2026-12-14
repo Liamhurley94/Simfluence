@@ -80,7 +80,12 @@ export class AuthService {
   }
 
   async recover(email: string): Promise<void> {
-    const { error } = await this.supabase.client.auth.resetPasswordForEmail(email);
+    const { error } = await this.supabase.client.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/auth/complete` });
+    if (error) throw error;
+  }
+
+  async setPassword(password: string): Promise<void> {
+    const { error } = await this.supabase.client.auth.updateUser({ password });
     if (error) throw error;
   }
 

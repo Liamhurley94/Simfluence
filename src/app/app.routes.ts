@@ -5,6 +5,8 @@ import { tierGuard } from './core/auth/tier.guard';
 import { adminGuard } from './core/auth/admin.guard';
 
 export const routes: Routes = [
+  // Invitation/recovery links establish their own session; never use guestGuard here.
+  { path: 'auth/complete', loadComponent: () => import('./features/auth/complete-auth.component').then(m => m.CompleteAuthComponent) },
   // Public marketing landing — the pre-auth face of the app. Lives at the root
   // so unauthenticated visitors see it instead of being bounced to /login.
   {
