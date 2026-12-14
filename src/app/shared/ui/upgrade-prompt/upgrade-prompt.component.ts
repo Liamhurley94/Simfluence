@@ -24,24 +24,16 @@ import { UpgradePromptService } from '../../../core/upgrade/upgrade-prompt.servi
             class="text-[10px] uppercase tracking-[0.12em] mb-2"
             style="color: var(--color-sf-gold);"
           >
-            Upgrade required
+            Access required
           </div>
           <h2 class="text-lg font-bold mb-2" style="color: var(--color-text);">
             {{ req.feature }}
           </h2>
           <p class="text-sm mb-5" style="color: var(--color-text-muted);">
-            Available on {{ req.requiredTier | titlecase }} and above. Upgrade your plan to unlock
-            this feature.
+            Available on {{ req.requiredTier | titlecase }} and above. Contact your Simfluence
+            representative to request access.
           </p>
           <div class="flex gap-2">
-            <button
-              type="button"
-              class="flex-1 py-2 rounded font-semibold text-sm"
-              style="background: var(--color-sf-blue); color: white;"
-              data-testid="upgrade-cta"
-            >
-              See plans
-            </button>
             <button
               type="button"
               (click)="service.close()"

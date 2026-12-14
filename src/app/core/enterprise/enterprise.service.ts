@@ -16,10 +16,6 @@ export class EnterpriseService {
   readonly invites = signal<EnterpriseInvite[]>([]);
   readonly invitesLoading = signal(false);
 
-  async upgradeToFull(): Promise<{ success: boolean; tier: string }> {
-    return this.edge.post('upgrade-to-full', {});
-  }
-
   async applyForEnterprise(dto: ApplyEnterpriseDto): Promise<{ enterprise: Enterprise }> {
     return this.edge.post('apply-for-enterprise', dto);
   }

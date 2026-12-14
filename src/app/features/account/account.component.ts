@@ -25,22 +25,12 @@ interface MemberRow {
         </p>
       </header>
 
-      <!-- BASIC: two CTAs -->
+      <!-- Account access is managed by Simfluence; enterprise applications require approval. -->
       @if (status() === 'basic') {
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="sf-card p-5">
-            <h2 class="text-lg font-bold mb-1" style="color: var(--color-text);">Upgrade to Full</h2>
-            <p class="text-sm mb-4" style="color: var(--color-text-muted);">Unlock all features for an individual account.</p>
-            <button
-              type="button"
-              (click)="onUpgradeToFull()"
-              [disabled]="busy()"
-              class="sf-btn sf-btn-primary"
-              data-testid="account-upgrade-full"
-            >
-              {{ busy() ? 'Working…' : 'Upgrade to Full' }}
-            </button>
-          </div>
+        <div class="flex flex-col gap-4">
+          <p class="text-sm" style="color: var(--color-text-muted);" data-testid="account-managed-access">
+            Plan changes are managed by Simfluence. Contact your Simfluence representative to request access.
+          </p>
 
           <div class="sf-card p-5">
             <h2 class="text-lg font-bold mb-1" style="color: var(--color-text);">Apply for Enterprise</h2>
@@ -272,7 +262,7 @@ export class AccountComponent {
 
   protected readonly statusLabel = computed(() => {
     switch (this.status()) {
-      case 'basic':                return 'Free account — choose how to upgrade.';
+      case 'basic':                return 'Free account — access is managed by Simfluence.';
       case 'full':                 return 'Full account — all individual features unlocked.';
       case 'enterprise_pending':   return 'Awaiting admin approval.';
       case 'enterprise_rejected':  return 'Application rejected. You can re-apply below.';
@@ -306,16 +296,6 @@ export class AccountComponent {
       .select('id, email, tier')
       .eq('enterprise_id', eid);
     this.members.set((data ?? []) as MemberRow[]);
-  }
-
-  async onUpgradeToFull(): Promise<void> {
-    this.busy.set(true);
-    try {
-      await this.enterprise.upgradeToFull();
-      await this.auth.refresh();
-    } finally {
-      this.busy.set(false);
-    }
   }
 
   async onApply(): Promise<void> {

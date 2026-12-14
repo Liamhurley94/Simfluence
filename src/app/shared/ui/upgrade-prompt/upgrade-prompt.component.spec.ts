@@ -27,6 +27,8 @@ describe('UpgradePromptComponent', () => {
     expect(dialog).toBeTruthy();
     expect(dialog.textContent).toContain('Personas');
     expect(dialog.textContent).toContain('Silver');
+    expect(dialog.textContent).toContain('Contact your Simfluence');
+    expect(dialog.querySelector('[data-testid="upgrade-cta"]')).toBeNull();
   });
 
   it('close button clears the request', () => {
