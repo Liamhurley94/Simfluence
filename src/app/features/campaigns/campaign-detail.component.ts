@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { IconComponent } from '../../shared/icon/icon.component';
@@ -136,7 +136,7 @@ import { SectionResultsComponent } from './sections/section-results.component';
           }
 
           @if (showResults()) {
-            <app-section-results [campaign]="c" />
+            <app-section-results [campaign]="c" (noteSaved)="onNoteSaved($event)" />
           }
         </div>
       } @else {
@@ -192,6 +192,17 @@ export class CampaignDetailComponent {
     if (this.creators.records().length === 0) return 'Add at least one creator before starting.';
     return null;
   });
+
+  private results = viewChild(SectionResultsComponent);
+
+  canLeave() {
+    return !this.results()?.queue.pending().length ||
+      window.confirm('Some results are unsaved. Leave this campaign and pause saving?');
+  }
+
+  protected onNoteSaved(debriefNotes: string | null) {
+    this.campaign.update(c => c && { ...c, debriefNotes });
+  }
 
   constructor() {
     void this.loadFromRoute();

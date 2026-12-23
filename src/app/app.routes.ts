@@ -73,6 +73,7 @@ export const routes: Routes = [
       {
         // Detail route inherits the same guard as the list route above.
         path: 'campaigns/:id',
+        canDeactivate: [(component: { canLeave(): boolean }) => component.canLeave()],
         canActivate: [tierGuard('silver')],
         loadComponent: () =>
           import('./features/campaigns/campaign-detail.component').then((m) => m.CampaignDetailComponent),

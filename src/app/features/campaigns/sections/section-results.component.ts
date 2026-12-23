@@ -1,4 +1,6 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ActualsQueue } from './actuals-queue';
+import { AuthService } from '../../../core/auth/auth.service';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { CampaignCreatorsService } from '../../../core/campaigns/campaign-creators.service';
 import { CampaignsService } from '../../../core/campaigns/campaigns.service';
@@ -9,7 +11,7 @@ import {
   LegacyCampaignForecast,
   isW2Forecast,
 } from '../../../core/campaigns/campaign.types';
-import { CampaignCreator, UpdateCampaignCreator } from '../../../core/campaigns/campaign-creators.types';
+import { CampaignCreator } from '../../../core/campaigns/campaign-creators.types';
 import { CampaignDeliverablesService } from '../../../core/campaigns/campaign-deliverables.service';
 import { CampaignDeliverable } from '../../../core/campaigns/campaign-deliverables.types';
 import { Creator } from '../../../core/data/creator.types';
@@ -18,11 +20,10 @@ import {
   effectiveCreatorActuals, platformRollup,
 } from '../../../core/campaigns/actuals-math';
 
-type ActualField = 'actualImpressions' | 'actualClicks' | 'actualConversions' | 'actualSpend' | 'actualRevenue';
 /** Creator-level entry is conversions/spend/revenue only — impressions and
  * clicks moved to deliverable grain (spec: two grains by design). */
 type CreatorEntryField = 'actualConversions' | 'actualSpend' | 'actualRevenue';
-type DeliverableEntryField = 'actualImpressions' | 'actualClicks';
+
 
 interface DebriefRow {
   key: string;
@@ -57,6 +58,17 @@ interface W2CreatorForecast {
   selector: 'app-section-results',
   standalone: true,
   imports: [DecimalPipe],
+  host: {
+    '(window:online)': 'connection(true)',
+    '(window:offline)': 'connection(false)',
+    '(window:beforeunload)': 'warn($event)',
+  },
+  styles: [`
+    .pending { outline: 2px solid #d97706; outline-offset: 1px; }
+    .save-warning { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
+      z-index: 50; width: max-content; max-width: 92vw; padding: .65rem 1rem;
+      border-radius: .5rem; background: #fff3d4; color: #713f12; box-shadow: 0 3px 12px #0002; }
+  `],
   template: `
     <section class="sf-panel p-5" data-testid="section-results">
       <h2 class="text-xs uppercase tracking-wider font-bold mb-4" style="color: var(--color-text-muted);">Results</h2>
@@ -170,6 +182,26 @@ interface W2CreatorForecast {
       <div class="text-[10px] uppercase tracking-wider mb-2" style="color: var(--color-text-muted);">
         Per-creator actuals @if (!editable()) { <span>(read-only)</span> }
       </div>
+      <div class="min-h-4 mb-2">
+      <div role="status" class="text-xs" [class.save-warning]="queue.pending().length || queue.storageError()">
+        @if (queue.pending().length) {
+          {{ queue.pending().length }} unsaved {{ queue.pending().length === 1 ? 'field' : 'fields' }}.
+          @if (queue.offline()) { Offline. Keep this tab open to resume saving. }
+          @else if (queue.failed()) { Save failed. Retrying automatically. }
+          @else if (queue.restored()) { Review recovered edits before saving. }
+          @else if (queue.saving()) { Saving… }
+          @else if (!queue.invalid()) { Leave the field to save. }
+          @if (queue.invalid()) { Correct the highlighted input. Use non-negative values and whole counts. }
+          @if (!queue.offline() && (queue.failed() || queue.restored())) {
+            <button type="button" class="underline font-bold ml-2" (click)="queue.retry()">
+              {{ queue.restored() ? 'Save recovered edits' : 'Retry now' }}
+            </button>
+          }
+        } @else if (queue.saved()) { All changes saved }
+        @else if (editable()) { Changes save when you leave each field. }
+        @if (queue.storageError()) { Browser draft storage unavailable. Keep this tab open. }
+      </div>
+      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs">
           <thead>
@@ -215,9 +247,11 @@ interface W2CreatorForecast {
                 <td class="px-1 py-2"></td>
                 @for (field of FIELDS; track field) {
                   <td class="px-1 py-2">
-                    <input type="number" min="0" inputmode="numeric"
-                      [value]="valueOf(row.cc, field) ?? ''"
-                      (blur)="setActual(row.cc, field, $event)"
+                    <input type="number" min="0" [step]="field === 'actualConversions' ? 1 : 0.01" inputmode="decimal"
+                      [value]="queue.value(row.cc.id + ':' + field, row.cc[field])"
+                      [class.pending]="queue.pending().includes(row.cc.id + ':' + field)"
+                      (input)="edit(row.cc.id + ':' + field, row.cc[field], $event)"
+                      (blur)="edit(row.cc.id + ':' + field, row.cc[field], $event)"
                       [readOnly]="!editable()"
                       class="sf-input px-1 py-0.5 text-xs w-20 text-right"
                       [attr.data-testid]="'actual-' + field + '-' + row.cc.id" />
@@ -231,24 +265,30 @@ interface W2CreatorForecast {
                   </td>
                   <td class="px-1 py-1">
                     <input type="number" min="0" inputmode="numeric"
-                      [value]="d.actualImpressions ?? ''"
-                      (blur)="setDeliverableActual(d, 'actualImpressions', $event)"
+                      [value]="queue.value(d.id + ':actualImpressions', d.actualImpressions)"
+                      [class.pending]="queue.pending().includes(d.id + ':actualImpressions')"
+                      (input)="edit(d.id + ':actualImpressions', d.actualImpressions, $event)"
+                      (blur)="edit(d.id + ':actualImpressions', d.actualImpressions, $event)"
                       [readOnly]="!editable()"
                       class="sf-input px-1 py-0.5 text-xs w-20 text-right"
                       [attr.data-testid]="'actual-d-impressions-' + d.id" />
                   </td>
                   <td class="px-1 py-1">
                     <input type="number" min="0" inputmode="numeric"
-                      [value]="d.actualClicks ?? ''"
-                      (blur)="setDeliverableActual(d, 'actualClicks', $event)"
+                      [value]="queue.value(d.id + ':actualClicks', d.actualClicks)"
+                      [class.pending]="queue.pending().includes(d.id + ':actualClicks')"
+                      (input)="edit(d.id + ':actualClicks', d.actualClicks, $event)"
+                      (blur)="edit(d.id + ':actualClicks', d.actualClicks, $event)"
                       [readOnly]="!editable()"
                       class="sf-input px-1 py-0.5 text-xs w-20 text-right"
                       [attr.data-testid]="'actual-d-clicks-' + d.id" />
                   </td>
                   <td class="px-1 py-1">
                     <input type="date"
-                      [value]="d.deliveredAt ?? ''"
-                      (blur)="setDelivered(d, $event)"
+                      [value]="queue.value(d.id + ':deliveredAt', d.deliveredAt)"
+                      [class.pending]="queue.pending().includes(d.id + ':deliveredAt')"
+                      (input)="edit(d.id + ':deliveredAt', d.deliveredAt, $event)"
+                      (blur)="edit(d.id + ':deliveredAt', d.deliveredAt, $event)"
                       [readOnly]="!editable()"
                       class="sf-input px-1 py-0.5 text-xs w-28 text-right"
                       [attr.data-testid]="'actual-d-delivered-' + d.id" />
@@ -259,8 +299,10 @@ interface W2CreatorForecast {
               <tr>
                 <td colspan="7" class="px-1 pb-2">
                   <input type="text"
-                    [value]="row.cc.debriefNotes ?? ''"
-                    (blur)="setCreatorNote(row.cc, $event)"
+                    [value]="queue.value(row.cc.id + ':debriefNotes', row.cc.debriefNotes)"
+                    [class.pending]="queue.pending().includes(row.cc.id + ':debriefNotes')"
+                    (input)="edit(row.cc.id + ':debriefNotes', row.cc.debriefNotes, $event)"
+                    (blur)="edit(row.cc.id + ':debriefNotes', row.cc.debriefNotes, $event)"
                     [readOnly]="!editable()"
                     placeholder="note — what went well / wrong for this creator"
                     class="sf-input px-1 py-0.5 text-xs w-full"
@@ -275,8 +317,10 @@ interface W2CreatorForecast {
       <div class="mt-4">
         <div class="text-[10px] uppercase tracking-wider mb-2" style="color: var(--color-text-muted);">Campaign debrief note</div>
         <textarea rows="2"
-          [value]="campaign().debriefNotes ?? ''"
-          (blur)="setCampaignNote($event)"
+          [value]="queue.value(campaign().id + ':campaignNote', campaign().debriefNotes)"
+          [class.pending]="queue.pending().includes(campaign().id + ':campaignNote')"
+          (input)="edit(campaign().id + ':campaignNote', campaign().debriefNotes, $event)"
+          (blur)="edit(campaign().id + ':campaignNote', campaign().debriefNotes, $event)"
           [readOnly]="!editable()"
           placeholder="Overall retrospective — what to repeat, what to change"
           class="sf-input px-2 py-1.5 text-xs w-full"
@@ -455,10 +499,6 @@ export class SectionResultsComponent {
     return this.w2ForecastById().get(creatorId);
   }
 
-  protected valueOf(cc: CampaignCreator, field: ActualField): number | null {
-    return cc[field];
-  }
-
   protected effFor(cc: CampaignCreator): CreatorActuals {
     const b = this.bundles().get(cc.id);
     return b ? effectiveCreatorActuals(b) : {
@@ -471,46 +511,66 @@ export class SectionResultsComponent {
     return this.deliverables.byCampaignCreator().get(ccId) ?? [];
   }
 
-  async setDeliverableActual(d: CampaignDeliverable, field: DeliverableEntryField, ev: Event): Promise<void> {
+  private auth = inject(AuthService);
+  readonly noteSaved = output<string | null>();
+  queue!: ActualsQueue;
+
+  ngOnInit() {
+    const user = this.auth.user()?.id;
+    const campaign = this.campaign().id;
+    this.queue = new ActualsQueue(`results:v1:${user}:${campaign}`, (key, raw) => {
+      if (!user || this.auth.user()?.id !== user || !this.editable() || this.campaign().id !== campaign) {
+        return Promise.resolve(null);
+      }
+      return this.save(key, raw);
+    });
+  }
+
+  ngOnDestroy() { this.queue.destroy(); }
+
+  protected connection(online: boolean) {
+    this.queue.offline.set(!online);
+    if (online) this.queue.retry(false);
+  }
+
+  protected warn(event: BeforeUnloadEvent) {
+    if (this.queue.pending().length) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  }
+
+  protected edit(key: string, current: number | string | null, event: Event) {
     if (!this.editable()) return;
-    const raw = (ev.target as HTMLInputElement).value.trim();
+    const input = event.target as HTMLInputElement;
+    const raw = input.value;
+    if (!this.queue.pending().includes(key) && raw === String(current ?? '') && input.validity.valid) return;
+    this.queue.edit(key, raw, event.type === 'blur', input.validity.valid);
+  }
+
+  private async save(key: string, raw: string) {
+    const [id, field] = key.split(':');
     const value = raw === '' ? null : Number(raw);
-    if (value != null && (Number.isNaN(value) || value < 0)) return;
-    if (value === d[field]) return;
-    await this.deliverables.updateActuals(d.id, { [field]: value });
-  }
-
-  async setDelivered(d: CampaignDeliverable, ev: Event): Promise<void> {
-    if (!this.editable()) return;
-    const value = (ev.target as HTMLInputElement).value || null;
-    if (value === d.deliveredAt) return;
-    await this.deliverables.updateActuals(d.id, { deliveredAt: value });
-  }
-
-  async setActual(cc: CampaignCreator, field: CreatorEntryField, ev: Event): Promise<void> {
-    if (!this.editable()) return;
-    const raw = (ev.target as HTMLInputElement).value.trim();
-    const value = raw === '' ? null : Number(raw);
-    if (value != null && (Number.isNaN(value) || value < 0)) return;
-    if (value === cc[field]) return;
-    await this.campaignCreators.updateActuals(
-      cc.id,
-      { [field]: value } as Partial<Pick<UpdateCampaignCreator, ActualField>>,
-    );
-  }
-
-  async setCreatorNote(cc: CampaignCreator, ev: Event): Promise<void> {
-    if (!this.editable()) return;
-    const value = (ev.target as HTMLInputElement).value.trim() || null;
-    if (value === cc.debriefNotes) return;
-    await this.campaignCreators.updateDebriefNotes(cc.id, value);
-  }
-
-  async setCampaignNote(ev: Event): Promise<void> {
-    if (!this.editable()) return;
-    const value = (ev.target as HTMLTextAreaElement).value.trim() || null;
-    if (value === this.campaign().debriefNotes) return;
-    await this.campaignsSvc.update(this.campaign().id, { debriefNotes: value });
+    switch (field) {
+      case 'actualImpressions':
+      case 'actualClicks':
+        return this.deliverables.updateActuals(id, { [field]: value });
+      case 'deliveredAt':
+        return this.deliverables.updateActuals(id, { deliveredAt: raw || null });
+      case 'actualSpend':
+      case 'actualRevenue':
+      case 'actualConversions':
+        return this.campaignCreators.updateActuals(id, { [field]: value });
+      case 'debriefNotes':
+        return this.campaignCreators.updateDebriefNotes(id, raw.trim() || null);
+      case 'campaignNote': {
+        if (id !== this.campaign().id) return null;
+        const updated = await this.campaignsSvc.update(id, { debriefNotes: raw.trim() || null });
+        if (updated) this.noteSaved.emit(updated.debriefNotes);
+        return updated;
+      }
+      default: return null;
+    }
   }
 
   protected fmt(v: number | null, unit: DebriefRow['unit']): string {

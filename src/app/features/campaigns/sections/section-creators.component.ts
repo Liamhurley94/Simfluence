@@ -176,9 +176,12 @@ export class SectionCreatorsComponent {
     // both reads and writes `creatorById`, so it re-runs on every hydration
     // retry, not just on a real roster change — bundling `loadFor` into it
     // would re-fire a deliverables reload on every one of those retries too.
+    const rosterIds = computed(() => this.campaignCreators.records().map(r => r.id), {
+      // A creator actuals patch must not start a stale reload over a deliverable save.
+      equal: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
+    });
     effect(() => {
-      const ids = this.campaignCreators.records().map((r) => r.id);
-      void this.deliverables.loadFor(ids);
+      void this.deliverables.loadFor(rosterIds());
     });
 
     // Hydrate creator info for the "added creators" list.

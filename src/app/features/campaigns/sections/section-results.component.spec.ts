@@ -1,3 +1,4 @@
+import { AuthService } from '../../../core/auth/auth.service';
 import { TestBed } from '@angular/core/testing';
 import { computed, signal } from '@angular/core';
 import { describe, expect, it, vi } from 'vitest';
@@ -101,9 +102,11 @@ function setup(
   });
   const updateDeliverableActuals = vi.fn().mockResolvedValue(null);
   TestBed.resetTestingModule();
+  sessionStorage.clear();
   TestBed.configureTestingModule({
     imports: [SectionResultsComponent],
     providers: [
+      { provide: AuthService, useValue: { user: () => ({ id: 'u' }) } },
       { provide: CampaignCreatorsService, useValue: { records, updateActuals, updateDebriefNotes } },
       { provide: CampaignDeliverablesService, useValue: { records: dRecords, byCampaignCreator, updateActuals: updateDeliverableActuals } },
       { provide: CampaignsService, useValue: { update } },
@@ -137,6 +140,27 @@ describe('SectionResultsComponent', () => {
     f.detectChanges(); await f.whenStable(); f.detectChanges();
     expect(f.nativeElement.querySelector('[data-testid="results-no-forecast"]')).toBeTruthy();
     expect(f.nativeElement.querySelector('[data-testid="actual-actualConversions-cc1"]')).toBeTruthy();
+  });
+
+  it('shows a failed save, warns before unload and retries on reconnect', async () => {
+    const { f, updateActuals } = setup(mkCampaign('active'));
+    f.detectChanges();
+    const input = f.nativeElement.querySelector('[data-testid="actual-actualSpend-cc1"]');
+    input.value = '23.45';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
+    await f.whenStable();
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('[role=status]').textContent).toContain('Save failed');
+    const leaving = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(leaving);
+    expect(leaving.defaultPrevented).toBe(true);
+    updateActuals.mockResolvedValue(ccRecord({ actualSpend: 23.45 }));
+    window.dispatchEvent(new Event('online'));
+    await f.whenStable();
+    f.detectChanges();
+    expect(updateActuals).toHaveBeenCalledTimes(2);
+    expect(f.nativeElement.querySelector('[role=status]').textContent).toContain('All changes saved');
   });
 
   it('active: entering an actual calls updateActuals; archived is read-only', async () => {
