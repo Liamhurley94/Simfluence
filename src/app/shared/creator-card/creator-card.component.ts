@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { CREATOR_TIER_COLORS, Creator, tierForSubs } from '../../core/data/creator.types';
 import { CreatorProfileService } from '../../core/creator-profile/creator-profile.service';
 import { Format } from '../../core/simulation/simulation.types';
@@ -16,6 +16,7 @@ const PLATFORM_COLORS: Record<string, string> = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-creator-card',
   standalone: true,
   imports: [IconComponent, ProprietaryNoteComponent, SourceZoneHeaderComponent],

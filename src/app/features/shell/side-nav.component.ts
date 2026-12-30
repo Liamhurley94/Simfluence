@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { UpgradePromptService } from '../../core/upgrade/upgrade-prompt.service';
@@ -23,6 +23,7 @@ const TABS: Tab[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-side-nav',
   standalone: true,
   imports: [RouterLink, RouterLinkActive, IconComponent],

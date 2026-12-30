@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { EnterpriseService } from '../../core/enterprise/enterprise.service';
@@ -9,6 +9,7 @@ import { AdminUsageComponent } from './admin-usage.component';
 import { AdminDiscoveryComponent } from './admin-discovery.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin',
   standalone: true,
   host: { class: 'flex-1 min-h-0 flex flex-col' },

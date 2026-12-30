@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { DiscoveredChannel } from '../../core/admin/admin-discovery.types';
 
@@ -11,6 +11,7 @@ import { DiscoveredChannel } from '../../core/admin/admin-discovery.types';
  * etc.) — this component has no service dependencies of its own.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery-drawer',
   standalone: true,
   imports: [DatePipe, DecimalPipe],

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { AuthService } from '../../core/auth/auth.service';
 import { blendedHeld, platformHeld } from '../../core/simulation/twitch-hold';
@@ -30,6 +30,7 @@ interface CompareRow {
  * surface — a chip here only excludes/includes a selected creator per side.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-roster-comparison',
   standalone: true,
   imports: [DecimalPipe],

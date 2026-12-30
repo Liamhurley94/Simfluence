@@ -1,10 +1,11 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EnterpriseService } from '../../core/enterprise/enterprise.service';
 import { InvitationEmailHistory } from '../../core/enterprise/enterprise.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-invitations',
   standalone: true,
   imports: [ReactiveFormsModule, DatePipe, TitleCasePipe],

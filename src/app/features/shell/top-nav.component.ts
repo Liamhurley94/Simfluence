@@ -1,10 +1,11 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { ThemeService } from '../../core/theme/theme.service';
 import { ProfileDropdownComponent } from './profile-dropdown.component';
 import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-top-nav',
   standalone: true,
   imports: [ProfileDropdownComponent, IconComponent],

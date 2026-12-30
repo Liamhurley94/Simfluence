@@ -1,10 +1,11 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { EnterpriseService } from '../../core/enterprise/enterprise.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-complete-auth', standalone: true, imports: [ReactiveFormsModule, RouterLink],
   template: `
     <main class="min-h-screen flex items-center justify-center p-6">

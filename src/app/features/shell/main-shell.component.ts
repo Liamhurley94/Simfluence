@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -13,6 +13,7 @@ import { Tier, TIER_LEVELS } from '../../core/types';
 const VALID_TIERS = new Set<string>(Object.keys(TIER_LEVELS));
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-main-shell',
   standalone: true,
   imports: [

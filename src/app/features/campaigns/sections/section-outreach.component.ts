@@ -1,4 +1,4 @@
-import { Component, Input, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CampaignCreatorsService } from '../../../core/campaigns/campaign-creators.service';
 import {
@@ -14,6 +14,7 @@ import { Creator } from '../../../core/data/creator.types';
 import { Campaign } from '../../../core/campaigns/campaign.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-section-outreach',
   standalone: true,
   imports: [FormsModule],

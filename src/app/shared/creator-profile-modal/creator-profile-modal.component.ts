@@ -1,4 +1,4 @@
-import { Component, computed, inject, resource } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
@@ -68,6 +68,7 @@ function sponsorColor(pct: number): string {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-creator-profile-modal',
   standalone: true,
   imports: [DecimalPipe, IconComponent, ProprietaryNoteComponent, SourceZoneHeaderComponent],

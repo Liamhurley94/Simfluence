@@ -1,10 +1,11 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../core/auth/auth.service';
 import { EnterpriseService } from '../../core/enterprise/enterprise.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-signup',
   standalone: true,
   imports: [ReactiveFormsModule, IconComponent],

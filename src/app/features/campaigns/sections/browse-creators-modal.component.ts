@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -21,6 +22,7 @@ const EMPTY_PAGE: PagedCreators = { creators: [], total: 0, pageCount: 1, page: 
 const PAGE_SIZE = 20;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-browse-creators-modal',
   standalone: true,
   imports: [FormsModule, DecimalPipe, IconComponent, SpinnerComponent],

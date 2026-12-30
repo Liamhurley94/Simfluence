@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { IconComponent } from '../../shared/icon/icon.component';
@@ -21,6 +21,7 @@ import { CampaignSimulatorComponent } from './sections/campaign-simulator.compon
 import { SectionResultsComponent } from './sections/section-results.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-campaign-detail',
   standalone: true,
   imports: [

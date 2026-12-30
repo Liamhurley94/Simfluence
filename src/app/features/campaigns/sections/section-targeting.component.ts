@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreatorsService } from '../../../core/creators/creators.service';
 import { Campaign, UpdateCampaign } from '../../../core/campaigns/campaign.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-section-targeting',
   standalone: true,
   imports: [FormsModule],

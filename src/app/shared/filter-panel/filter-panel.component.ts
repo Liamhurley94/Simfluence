@@ -1,4 +1,4 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/auth/auth.service';
 import { CreatorsService } from '../../core/creators/creators.service';
@@ -40,6 +40,7 @@ const FORMAT_OPTIONS: { key: Format; label: string }[] = [
 const ALL_PLATFORMS = 'All platforms';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-filter-panel',
   standalone: true,
   imports: [FormsModule, IconComponent],

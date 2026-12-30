@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 import { AdminCreatorService } from '../../core/admin/admin-creator.service';
@@ -59,6 +59,7 @@ export function offlineStatusFor(reason: string | null): OfflineStatus {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-creators',
   standalone: true,
   imports: [DatePipe, DecimalPipe, SpinnerComponent],

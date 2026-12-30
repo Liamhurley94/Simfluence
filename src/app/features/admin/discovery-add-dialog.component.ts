@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { AdminCreatorService } from '../../core/admin/admin-creator.service';
 import { CreatorsService } from '../../core/creators/creators.service';
@@ -32,6 +32,7 @@ export function seedFrom(c: DiscoveredChannel): StatsSeed {
  * platform row is born synced instead of waiting on a refresh kick.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery-add-dialog',
   standalone: true,
   imports: [ReactiveFormsModule],

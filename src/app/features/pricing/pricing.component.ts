@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../core/theme/theme.service';
 import { IconComponent } from '../../shared/icon/icon.component';
@@ -24,6 +24,7 @@ interface Plan {
  * pending compliance review.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-pricing',
   standalone: true,
   imports: [RouterLink, IconComponent],

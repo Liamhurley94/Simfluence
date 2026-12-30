@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal, output } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { AdminDiscoveryService } from '../../core/admin/admin-discovery.service';
 import { CreatorsService } from '../../core/creators/creators.service';
@@ -45,6 +45,7 @@ const STATUS_BG: Record<CandidateStatus, string> = {
  * lookup), so they get their own no-action row shape.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery-search',
   standalone: true,
   imports: [DecimalPipe, DiscoveryDrawerComponent, DiscoveryAddDialogComponent],

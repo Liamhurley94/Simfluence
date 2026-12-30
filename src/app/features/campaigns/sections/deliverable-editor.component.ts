@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { CampaignDeliverablesService } from '../../../core/campaigns/campaign-deliverables.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import {
@@ -16,6 +16,7 @@ const FORECASTABLE: DeliverablePlatform[] = ['YouTube', 'Twitch'];
  * since neither platform can be forecast for them.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-deliverable-editor',
   standalone: true,
   template: `

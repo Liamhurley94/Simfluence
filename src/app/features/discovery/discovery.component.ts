@@ -1,4 +1,4 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { IconComponent } from '../../shared/icon/icon.component';
@@ -23,6 +23,7 @@ import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 const EMPTY_PAGE: PagedCreators = { creators: [], total: 0, pageCount: 1, page: 0 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery',
   standalone: true,
   host: { class: 'flex-1 min-h-0 flex flex-col' },

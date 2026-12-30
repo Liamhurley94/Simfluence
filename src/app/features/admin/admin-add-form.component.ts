@@ -1,4 +1,4 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AdminCreatorService } from '../../core/admin/admin-creator.service';
 import { CreatorsService } from '../../core/creators/creators.service';
@@ -14,6 +14,7 @@ const BIO_HELP = 'Feeds genre matching, not what\'s shown to users. The bio disp
  *  the "Add creators" tab's Manual sub-view; extracted unchanged from the old
  *  Creators-tab form. Emits (added) so hosts can refresh whatever they show. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-add-form',
   standalone: true,
   imports: [ReactiveFormsModule],

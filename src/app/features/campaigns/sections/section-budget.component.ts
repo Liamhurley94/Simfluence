@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Campaign, UpdateCampaign } from '../../../core/campaigns/campaign.types';
 
 const OBJECTIVE_OPTIONS = ['Awareness', 'Sales', 'Engagement'];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-section-budget',
   standalone: true,
   imports: [FormsModule],

@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
 import { UpgradePromptService } from '../../../core/upgrade/upgrade-prompt.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-upgrade-prompt',
   standalone: true,
   imports: [TitleCasePipe],

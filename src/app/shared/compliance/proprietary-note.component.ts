@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PROPRIETARY_NOTE } from './compliance-copy';
 
 /**
@@ -8,6 +8,7 @@ import { PROPRIETARY_NOTE } from './compliance-copy';
  * so it renders in the screenshots YouTube reviews. Wording: compliance-copy.ts.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-proprietary-note',
   standalone: true,
   template: `

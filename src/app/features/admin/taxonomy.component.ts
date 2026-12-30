@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 import { TaxonomyService } from '../../core/admin/admin-taxonomy.service';
 import { TaxonomyGenre, TaxonomySubMode } from '../../core/admin/admin-taxonomy.types';
@@ -30,6 +30,7 @@ function parseLines(raw: string): string[] {
  * section) — only sub-genres under a genre the backend already knows.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-taxonomy',
   standalone: true,
   imports: [SpinnerComponent],

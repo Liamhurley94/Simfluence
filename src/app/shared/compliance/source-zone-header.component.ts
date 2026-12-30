@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import {
   MetricSource,
   MetricSourceBadgeComponent,
@@ -13,6 +13,7 @@ import {
  * default platform name.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-source-zone-header',
   standalone: true,
   imports: [MetricSourceBadgeComponent],

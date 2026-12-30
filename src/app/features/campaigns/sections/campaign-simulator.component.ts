@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { SimulationPanelComponent } from '../../../shared/simulation/simulation-panel.component';
 import { CampaignCreatorsService } from '../../../core/campaigns/campaign-creators.service';
@@ -11,6 +11,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { blendedHeld } from '../../../core/simulation/twitch-hold';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-campaign-simulator',
   standalone: true,
   imports: [DecimalPipe, SimulationPanelComponent],

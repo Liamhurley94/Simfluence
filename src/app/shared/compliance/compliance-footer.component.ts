@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { COMPLIANCE_FOOTER } from './compliance-copy';
 
 /**
@@ -11,6 +11,7 @@ import { COMPLIANCE_FOOTER } from './compliance-copy';
  * the profile modal carries its own per-box disclaimers when open.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-compliance-footer',
   standalone: true,
   template: `

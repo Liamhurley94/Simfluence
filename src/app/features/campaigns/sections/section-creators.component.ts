@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { CampaignCreatorsService } from '../../../core/campaigns/campaign-creators.service';
 import { CampaignDeliverablesService } from '../../../core/campaigns/campaign-deliverables.service';
 import { FEATURES } from '../../../core/features';
@@ -14,6 +14,7 @@ import { CreatorMatcherPanelComponent } from '../creator-matcher/creator-matcher
 import { DeliverableEditorComponent } from './deliverable-editor.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-section-creators',
   standalone: true,
   imports: [BrowseCreatorsModalComponent, CreatorMatcherPanelComponent, DeliverableEditorComponent],

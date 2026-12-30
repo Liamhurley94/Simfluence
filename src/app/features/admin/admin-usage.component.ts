@@ -1,4 +1,4 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { AdminUsageService } from '../../core/admin/admin-usage.service';
 import { BarChartComponent } from '../../shared/bar-chart/bar-chart.component';
@@ -8,6 +8,7 @@ import { DailyUsage, YoutubeQuotaStatus } from '../../core/admin/admin-usage.typ
 const RANGES: Array<7 | 14 | 30> = [7, 14, 30];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-usage',
   standalone: true,
   imports: [BarChartComponent, SpinnerComponent, DecimalPipe],
@@ -51,9 +52,9 @@ const RANGES: Array<7 | 14 | 30> = [7, 14, 30];
 
           <p class="text-xs" style="color: var(--color-text-muted);" data-testid="yt-limit-line">
             @if (isElevated()) {
-              Limit: <strong style="color: var(--color-text);">{{ status()?.effective_ceiling | number }}</strong> units/day
+              Limit: <strong style="color: var(--color-text);">{{ $safeNavigationMigration(status()?.effective_ceiling) | number }}</strong> units/day
               <span style="color: var(--color-sf-gold);">(temporarily raised)</span> — reverts to
-              {{ status()?.default_limit | number }} in {{ revertDays() }} days.
+              {{ $safeNavigationMigration(status()?.default_limit) | number }} in {{ revertDays() }} days.
             } @else {
               Limit: <strong style="color: var(--color-text);">{{ (status()?.default_limit ?? 9500) | number }}</strong> units/day.
             }

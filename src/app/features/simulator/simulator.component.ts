@@ -1,4 +1,4 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 import { SimulationPanelComponent } from '../../shared/simulation/simulation-panel.component';
@@ -14,6 +14,7 @@ import { CampaignCreatorsService } from '../../core/campaigns/campaign-creators.
 import { Creator } from '../../core/data/creator.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-simulator',
   standalone: true,
   imports: [RouterLink, SpinnerComponent, SimulationPanelComponent, RosterComparisonComponent],

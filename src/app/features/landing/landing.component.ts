@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../core/theme/theme.service';
 import { IconComponent, IconName } from '../../shared/icon/icon.component';
@@ -35,6 +35,7 @@ interface Step {
  * on a separate /pricing page, not inlined here.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing',
   standalone: true,
   imports: [RouterLink, IconComponent, ScrollRevealDirective, CountUpDirective],

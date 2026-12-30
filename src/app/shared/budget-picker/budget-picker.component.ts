@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 const PRESETS: { value: number; label: string }[] = [
@@ -19,6 +19,7 @@ const PRESETS: { value: number; label: string }[] = [
  * pre-populated from this value).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-budget-picker',
   standalone: true,
   imports: [FormsModule],

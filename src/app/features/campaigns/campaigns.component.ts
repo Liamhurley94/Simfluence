@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
@@ -17,6 +17,7 @@ import { tierRank } from '../../core/types';
 import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-campaigns',
   standalone: true,
   imports: [DecimalPipe, RouterLink, SpinnerComponent],

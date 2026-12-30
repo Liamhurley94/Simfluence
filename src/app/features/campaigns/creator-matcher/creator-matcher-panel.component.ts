@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import {
   CreatorMatcherService,
   MatchResult,
@@ -15,6 +15,7 @@ import { CreatorProfileService } from '../../../core/creator-profile/creator-pro
  * parent section — this component only emits an `add` for the chosen item.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-creator-matcher-panel',
   standalone: true,
   template: `

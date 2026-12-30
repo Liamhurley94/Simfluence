@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, resource, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, resource, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -29,6 +29,7 @@ interface ScoredRow {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-scoring',
   standalone: true,
   imports: [DecimalPipe, FormsModule, RouterLink, MetricSourceBadgeComponent, SpinnerComponent],
@@ -308,13 +309,13 @@ interface ScoredRow {
                   data-testid="scoring-rate"
                 >
                   <div class="text-sm font-bold" style="color: var(--color-sf-gold);">
-                    {{ rangeLabel(row.ranges?.[primaryKey()]) }}
+                    {{ rangeLabel($safeNavigationMigration(row.ranges?.[primaryKey()])) }}
                   </div>
                   <div class="text-[8px] uppercase tracking-wider mt-0.5" style="color: var(--color-text-muted);">
                     {{ format() }}
                   </div>
                   <div class="text-[10px] mt-0.5" style="color: var(--color-text-muted);">
-                    {{ rangeLabel(row.ranges?.[secondaryKey()]) }} {{ secondaryKey() }}
+                    {{ rangeLabel($safeNavigationMigration(row.ranges?.[secondaryKey()])) }} {{ secondaryKey() }}
                   </div>
                 </td>
               </tr>

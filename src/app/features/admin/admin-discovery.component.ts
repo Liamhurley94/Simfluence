@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { AdminDiscoveryService } from '../../core/admin/admin-discovery.service';
 import { QuotaStatus, RunStatus } from '../../core/admin/admin-discovery.types';
@@ -17,6 +17,7 @@ type DiscoveryView = 'search' | 'queue' | 'sweeps' | 'manual' | 'taxonomy';
  *  nothing, so switching pills is the only reliable moment to catch a badge
  *  gone stale mid-sweep — refresh on every switch, not just on child events. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-discovery',
   standalone: true,
   imports: [DecimalPipe, AdminAddFormComponent, DiscoverySearchComponent, DiscoveryQueueComponent, DiscoverySweepsComponent, TaxonomyComponent],

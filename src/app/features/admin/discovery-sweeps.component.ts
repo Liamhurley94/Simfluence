@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { SpinnerComponent } from '../../shared/spinner/spinner.component';
 import { AdminDiscoveryService } from '../../core/admin/admin-discovery.service';
@@ -46,6 +46,7 @@ const CANCELLABLE_RUN_STATUSES: RunStatus[] = ['queued', 'running', 'paused_quot
  * floor estimate; the row's real `query_total` appears once the run exists.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery-sweeps',
   standalone: true,
   imports: [DatePipe, DecimalPipe, SpinnerComponent],

@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 export type MetricSource = 'youtube' | 'twitch' | 'simfluence';
 
@@ -28,6 +28,7 @@ const SOURCE_META: Record<MetricSource, SourceMeta> = {
  *        `<app-metric-source-badge source="simfluence" label="Estimated" />`
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-metric-source-badge',
   standalone: true,
   // Host is a flex container centered on its content so the badge aligns

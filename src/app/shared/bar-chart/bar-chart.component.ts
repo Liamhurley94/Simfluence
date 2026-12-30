@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
 /** Scale each value to a pixel height against `max` (0 when max ≤ 0 — avoids NaN). */
@@ -22,6 +22,7 @@ export function formatCompact(n: number): string {
  * a readout, so even tiny bars are hoverable).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-bar-chart',
   standalone: true,
   imports: [DecimalPipe],

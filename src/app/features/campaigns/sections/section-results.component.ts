@@ -1,6 +1,6 @@
 import { ActualsQueue } from './actuals-queue';
 import { AuthService } from '../../../core/auth/auth.service';
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { CampaignCreatorsService } from '../../../core/campaigns/campaign-creators.service';
 import { CampaignsService } from '../../../core/campaigns/campaigns.service';
@@ -55,6 +55,7 @@ interface W2CreatorForecast {
  * is read-only. See docs/superpowers/specs/2026-07-04-campaign-actuals-design.md.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-section-results',
   standalone: true,
   imports: [DecimalPipe],

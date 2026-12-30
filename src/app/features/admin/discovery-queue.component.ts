@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, output } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { AdminDiscoveryService } from '../../core/admin/admin-discovery.service';
 import { AdminCreatorService } from '../../core/admin/admin-creator.service';
@@ -46,6 +46,7 @@ const STATUS_OPTIONS: { key: StatusFilter; label: string }[] = [
  * badge counts.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-discovery-queue',
   standalone: true,
   imports: [DecimalPipe, DatePipe, DiscoveryDrawerComponent, DiscoveryAddDialogComponent, SpinnerComponent],

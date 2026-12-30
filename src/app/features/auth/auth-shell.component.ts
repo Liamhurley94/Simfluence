@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { LoginComponent } from './login.component';
@@ -10,6 +10,7 @@ type TabKey = 'signin' | 'recover';
 // Auth invitations and recovery links use /auth/complete instead.
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-auth-shell',
   standalone: true,
   imports: [LoginComponent, RecoverComponent],
